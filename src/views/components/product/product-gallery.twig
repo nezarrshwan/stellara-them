@@ -1,0 +1,19 @@
+<section class="product-gallery" data-theme-target="product-page.gallery">
+  {% set images = product.images|default([]) %}
+  <div class="product-gallery__main">
+    {% if images and images|length %}
+      <img src="{{ images[0].url|default(images[0]) }}" alt="{{ product.name|default('Product') }}" loading="eager">
+    {% else %}
+      <img src="{{ theme.settings.get('placeholder')|asset }}" alt="{{ product.name|default('Product') }}" loading="eager">
+    {% endif %}
+  </div>
+  {% if images and images|length > 1 %}
+    <div class="product-gallery__thumbs">
+      {% for image in images|slice(0,6) %}
+        <button type="button" class="product-gallery__thumb" data-gallery-thumb>
+          <img src="{{ image.url|default(image) }}" alt="{{ product.name|default('Product') }}" loading="lazy">
+        </button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

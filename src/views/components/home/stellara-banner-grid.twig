@@ -1,0 +1,16 @@
+<section class="banner-grid section-space" data-theme-target="homepage.banner-grid">
+  <div class="container">
+    {% if component.title %}<div class="section-head"><h2>{{ component.title }}</h2></div>{% endif %}
+    <div class="banner-grid__items banner-grid__items--{{ component.layout|default('two') }}">
+      {% for item in component.items|default([]) %}
+        <a href="{{ item.url|default('#') }}" class="banner-tile">
+          <img src="{{ item.image ?: theme.settings.get('placeholder')|asset }}" alt="{{ item.title|default('Banner') }}" loading="lazy">
+          <div class="banner-tile__content">
+            <h3>{{ item.title }}</h3>
+            {% if item.subtitle %}<p>{{ item.subtitle }}</p>{% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

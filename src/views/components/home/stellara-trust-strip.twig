@@ -1,0 +1,10 @@
+<section class="trust-strip section-space-sm" data-theme-target="homepage.trust-strip">
+  <div class="container trust-strip__grid">
+    {% for item in component.items|default([]) %}
+      <div class="trust-strip__item">
+        <strong>{{ item.title }}</strong>
+        {% if item.subtitle %}<span>{{ item.subtitle }}</span>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>

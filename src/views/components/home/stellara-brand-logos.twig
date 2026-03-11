@@ -1,0 +1,18 @@
+{% set mode = component.layout|default('grid') %}
+<section class="brand-logos section-space-sm">
+  <div class="container section-head">
+    <div>
+      <span class="eyebrow">{{ component.eyebrow|default('البراندات') }}</span>
+      <h2>{{ component.title|default('تسوقي حسب البراند') }}</h2>
+    </div>
+  </div>
+  <div class="container brand-logos__track brand-logos__track--{{ mode }}">
+    {% for item in component.items|default([]) %}
+      <a class="brand-logo" href="{{ item.url|default('/brands') }}">{{ item.title|default(item.name|default('Brand')) }}</a>
+    {% else %}
+      {% for title in ['Cartier','Dior','Pandora','Van Cleef','APM Monaco'] %}
+        <a class="brand-logo" href="/brands">{{ title }}</a>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>

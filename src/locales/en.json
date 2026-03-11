@@ -1,0 +1,38 @@
+{
+  "theme": {
+    "brand": "Stellara Boutique",
+    "buttons": {
+      "shop_now": "Shop Now",
+      "view_all": "View All",
+      "add_to_cart": "Add to Cart",
+      "select_options": "Select Options",
+      "sold_out": "Out of stock",
+      "read_more": "Read More"
+    },
+    "labels": {
+      "new": "New",
+      "sale": "Sale",
+      "best_seller": "Best Seller",
+      "featured": "Featured"
+    },
+    "trust": {
+      "warranty": "1-year color warranty",
+      "rust": "Rust resistant",
+      "shipping": "Fast shipping",
+      "gift": "Elegant packaging"
+    },
+    "placeholders": {
+      "hero_title": "Luxury women accessories with refined details",
+      "hero_text": "Curated watches, sunglasses and accessories with one-year color warranty.",
+      "story_title": "Why Stellara?",
+      "story_text": "We select pieces that balance style, quality, and gifting appeal.",
+      "faq_title": "FAQ",
+      "testimonials_title": "Customer Reviews"
+    },
+    "sections": {
+      "related_eyebrow": "You may also like",
+      "related_title": "Related products"
+    },
+    "stock_remaining": "Remaining:"
+  }
+}

@@ -1,0 +1,27 @@
+<section class="stats-block section-space-sm" data-theme-target="homepage.stats">
+  <div class="container section-head">
+    <div>
+      <span class="eyebrow">{{ component.eyebrow|default('أرقامنا') }}</span>
+      <h2>{{ component.title|default('إحصائيات المتجر') }}</h2>
+    </div>
+  </div>
+  <div class="container stats-block__grid">
+    {% for item in component.items|default([]) %}
+      <div class="stats-card">
+        <strong>{{ item.value|default('0') }}</strong>
+        <span>{{ item.label|default('وصف') }}</span>
+      </div>
+    {% else %}
+      {% for item in [
+        {'value':'1Y+','label':'ضمان على اللون'},
+        {'value':'24/7','label':'دعم للحملات والتخصيص'},
+        {'value':'100%','label':'مرن وقابل للتطوير'}
+      ] %}
+        <div class="stats-card">
+          <strong>{{ item.value }}</strong>
+          <span>{{ item.label }}</span>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>

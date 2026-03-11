@@ -1,0 +1,6 @@
+<div class="price-block" data-theme-target="product-card.price">
+  <span class="price-block__current">{{ current ?: '—' }}</span>
+  {% if compare %}
+    <span class="price-block__compare">{{ compare }}</span>
+  {% endif %}
+</div>

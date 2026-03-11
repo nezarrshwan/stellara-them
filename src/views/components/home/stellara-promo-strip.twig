@@ -1,0 +1,9 @@
+{% if component.enabled is not defined or component.enabled %}
+<section class="promo-strip" data-theme-target="marketing.promo-strip">
+  <div class="container promo-strip__inner" {% if component.mode == 'rotating' %}data-rotate{% endif %}>
+    <span>{{ component.message_1 }}</span>
+    {% if component.message_2 %}<span>{{ component.message_2 }}</span>{% endif %}
+    {% if component.coupon %}<strong>{{ component.coupon }}</strong>{% endif %}
+  </div>
+</section>
+{% endif %}

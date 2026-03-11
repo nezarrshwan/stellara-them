@@ -1,0 +1,10 @@
+<section class="countdown-offer section-space" data-theme-target="marketing.countdown" data-countdown="{{ component.deadline|default('2030-12-31T23:59:59') }}">
+  <div class="container countdown-offer__inner">
+    <div>
+      <h2>{{ component.title|default('عرض خاص لفترة محدودة') }}</h2>
+      {% if component.subtitle %}<p>{{ component.subtitle }}</p>{% endif %}
+    </div>
+    <div class="countdown-offer__timer" data-countdown-output>-- : -- : -- : --</div>
+    {% include 'components/common/button.twig' with {text: component.button_text|default('تسوقي العرض'), url: component.button_url|default('/products'), variant:'primary'} %}
+  </div>
+</section>

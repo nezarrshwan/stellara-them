@@ -1,0 +1,12 @@
+<section class="media-banner section-space-sm" data-theme-target="homepage.media-banner">
+  <div class="container">
+    <a class="banner-tile media-banner__tile" href="{{ component.url|default('/products') }}">
+      <img src="{{ component.image ?: theme.settings.get('placeholder')|asset }}" alt="{{ component.title|default('Banner') }}" loading="lazy">
+      <div class="banner-tile__content">
+        <span class="eyebrow">{{ component.eyebrow|default('عرض') }}</span>
+        <h3>{{ component.title|default('بانر ترويجي مرن') }}</h3>
+        <p>{{ component.text|default('يدعم الصورة أو GIF مع عنوان ووصف وزر.') }}</p>
+      </div>
+    </a>
+  </div>
+</section>

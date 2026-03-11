@@ -1,0 +1,3 @@
+{% extends 'layouts/master.twig' %}
+{% set page_class = 'page-single' %}
+{% block content %}<section class="section-space"><div class="container card-surface generic-page"><h1>{{ page.title|default('صفحة') }}</h1><div class="rich-content">{{ page.content|default('')|raw }}</div></div></section>{% endblock %}

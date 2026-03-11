@@ -1,0 +1,23 @@
+{% extends 'layouts/master.twig' %}
+{% set page_class = 'page-cart' %}
+{% block content %}
+  <section class="section-space">
+    <div class="container section-head">
+      <div>
+        <span class="eyebrow">السلة</span>
+        <h1>سلة التسوق</h1>
+      </div>
+    </div>
+    <div class="container card-surface generic-page">
+      <div class="cart-progress">
+        <salla-progress-bar value="0" max="100"></salla-progress-bar>
+      </div>
+      {% hook 'cart:start' %}
+      <p>القالب مجهز كبنية متوافقة مع Twilight ويمكن استبدال هذا المحتوى بعناصر السلة الفعلية أثناء المعاينة حسب بيانات المتجر.</p>
+      <div class="cart-offer">
+        <salla-conditional-offer></salla-conditional-offer>
+      </div>
+      {% hook 'cart:end' %}
+    </div>
+  </section>
+{% endblock %}

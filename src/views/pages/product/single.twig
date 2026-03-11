@@ -1,0 +1,32 @@
+{% extends 'layouts/master.twig' %}
+{% set page_class = 'page-product-single has-product-sticky' %}
+{% block content %}
+  <section class="section-space-sm container">{% component breadcrumbs %}</section>
+
+  {% if product.offer is defined and product.offer %}
+    <section class="container section-space-xs">
+      <salla-offer></salla-offer>
+    </section>
+  {% endif %}
+
+  <section class="product-page section-space-sm">
+    <div class="container product-page__grid">
+      {% include 'components/product/product-gallery.twig' %}
+      {% include 'components/product/product-buybox.twig' %}
+    </div>
+  </section>
+
+  {% hook 'product:single.description.start' %}
+  <section class="section-space-sm container product-page__description-block">
+    <div class="rich-content card-surface">{{ product.description|default('')|raw }}</div>
+  </section>
+  {% hook 'product:single.description.end' %}
+
+  {% if product.comments is defined or product.rating is defined %}
+    <section class="section-space-sm container">
+      {% component comments %}
+    </section>
+  {% endif %}
+
+  {% include 'components/product/related-products.twig' %}
+{% endblock %}

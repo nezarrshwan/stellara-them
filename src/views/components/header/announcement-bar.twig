@@ -1,0 +1,8 @@
+{% set rotating = theme.settings.get('enable_rotating_announcement') ?: false %}
+<div class="announcement-bar" data-theme-target="header.announcement">
+  <div class="container announcement-bar__inner {{ rotating ? 'is-rotating' : '' }}" {{ rotating ? 'data-rotate' }}>
+    <span>{{ theme.settings.get('announcement_text_1') ?: 'ضمان سنة على اللون' }}</span>
+    <span>{{ theme.settings.get('announcement_text_2') ?: 'شحن سريع داخل السعودية' }}</span>
+    <span>{{ theme.settings.get('announcement_text_3') ?: 'تغليف أنيق مناسب للهدايا' }}</span>
+  </div>
+</div>

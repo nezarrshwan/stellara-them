@@ -1,0 +1,20 @@
+<section class="featured-products section-space" data-theme-target="homepage.products">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{{ component.title|default('مختارات ستيلارا') }}</h2>
+        {% if component.subtitle %}<p>{{ component.subtitle }}</p>{% endif %}
+      </div>
+      <a href="/products" class="section-head__link">{{ trans('theme.buttons.view_all') }}</a>
+    </div>
+    <div class="products-grid products-grid--4 {% if component.display == 'slider' %}products-grid--slider{% endif %}">
+      {% for item in products|default([])|slice(0, component.limit|default(8)) %}
+        {% include 'components/product/product-card.twig' with { product: item } %}
+      {% else %}
+        {% for i in 1..4 %}
+          {% include 'components/product/product-card.twig' with { product: {name:'منتج تجريبي', price:'—', url:'/products'} } %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

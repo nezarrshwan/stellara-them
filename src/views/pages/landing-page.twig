@@ -1,0 +1,3 @@
+{% extends 'layouts/master.twig' %}
+{% set page_class = 'page-landing' %}
+{% block content %}<section class="section-space"><div class="container">{% include 'components/home/stellara-hero.twig' with { component: { layout: 'campaign', title: 'عرض خاص', subtitle: 'صفحة هبوط جاهزة للتخصيص داخل Twilight.', button_text: 'تسوقي الآن', button_url: '/products' } } %}</div></section>{% endblock %}

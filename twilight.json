@@ -1,0 +1,793 @@
+{
+  "version": "1.0.0",
+  "theme_name": "Stellara Flex Theme",
+  "repo_url": "https://github.com/your-org/stellara-flex-theme",
+  "support_url": "https://stellara-boutique.com",
+  "settings": [
+    {
+      "type": "string",
+      "id": "placeholder",
+      "format": "hidden",
+      "value": "images/placeholder.svg"
+    },
+    {
+      "type": "string",
+      "id": "brand_primary",
+      "label": "اللون الأساسي",
+      "format": "color",
+      "value": "#8B1E2F"
+    },
+    {
+      "type": "string",
+      "id": "brand_secondary",
+      "label": "اللون الثانوي",
+      "format": "color",
+      "value": "#D6B29A"
+    },
+    {
+      "type": "string",
+      "id": "surface_color",
+      "label": "لون الخلفية",
+      "format": "color",
+      "value": "#FCFCFC"
+    },
+    {
+      "type": "string",
+      "id": "card_color",
+      "label": "لون البطاقات",
+      "format": "color",
+      "value": "#FFFFFF"
+    },
+    {
+      "type": "string",
+      "id": "text_color",
+      "label": "لون النص",
+      "format": "color",
+      "value": "#1D1D1F"
+    },
+    {
+      "type": "string",
+      "id": "muted_text_color",
+      "label": "لون النص الثانوي",
+      "format": "color",
+      "value": "#6B7280"
+    },
+    {
+      "type": "string",
+      "id": "border_radius",
+      "label": "استدارة الحواف",
+      "value": "16px"
+    },
+    {
+      "type": "boolean",
+      "id": "enable_announcement_bar",
+      "label": "تفعيل الشريط العلوي",
+      "format": "switch",
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "id": "enable_sticky_mobile_cart",
+      "label": "تفعيل زر السلة الثابت للجوال",
+      "format": "switch",
+      "selected": true
+    },
+    {
+      "type": "string",
+      "id": "top_nav_bg",
+      "label": "لون خلفية الهيدر",
+      "format": "color",
+      "value": "#FFFFFF"
+    },
+    {
+      "type": "string",
+      "id": "container_width",
+      "label": "أقصى عرض المحتوى",
+      "value": "1240px"
+    },
+    {
+      "type": "boolean",
+      "id": "enable_rotating_announcement",
+      "label": "تدوير رسائل الشريط العلوي",
+      "format": "switch",
+      "selected": true
+    },
+    {
+      "type": "string",
+      "id": "announcement_text_1",
+      "label": "رسالة الشريط 1",
+      "value": "ضمان سنة على اللون"
+    },
+    {
+      "type": "string",
+      "id": "announcement_text_2",
+      "label": "رسالة الشريط 2",
+      "value": "شحن سريع داخل السعودية"
+    },
+    {
+      "type": "string",
+      "id": "announcement_text_3",
+      "label": "رسالة الشريط 3",
+      "value": "تغليف أنيق مناسب للهدايا"
+    },
+    {
+      "type": "string",
+      "id": "footer_store_text",
+      "label": "نص الفوتر التعريفي",
+      "format": "textarea",
+      "value": "إكسسوارات نسائية وساعات ونظارات بتفاصيل أنيقة مناسبة للاستخدام اليومي والهدايا."
+    }
+  ],
+  "features": [],
+  "components": [
+    {
+      "name": "stellara-promo-strip",
+      "title": "ستيلارا - شريط ترويجي",
+      "icon": "sicon-megaphone",
+      "path": "home.stellara-promo-strip",
+      "fields": [
+        {
+          "id": "enabled",
+          "label": "تفعيل القسم",
+          "type": "boolean",
+          "format": "switch",
+          "selected": true
+        },
+        {
+          "id": "mode",
+          "label": "النمط",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "ثابت",
+              "value": "static"
+            },
+            {
+              "label": "رسائل متناوبة",
+              "value": "rotating"
+            }
+          ],
+          "value": "rotating"
+        },
+        {
+          "id": "message_1",
+          "label": "الرسالة الأولى",
+          "type": "string",
+          "value": "ضمان سنة على اللون • شحن سريع • تغليف أنيق"
+        },
+        {
+          "id": "message_2",
+          "label": "الرسالة الثانية",
+          "type": "string",
+          "value": "كود خصم مخصص للحملات يمكن وضعه هنا"
+        },
+        {
+          "id": "coupon",
+          "label": "الكوبون",
+          "type": "string",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "stellara-hero",
+      "title": "ستيلارا - هيرو",
+      "icon": "sicon-image",
+      "path": "home.stellara-hero",
+      "fields": [
+        {
+          "id": "layout",
+          "label": "نوع العرض",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "صورة واحدة",
+              "value": "single"
+            },
+            {
+              "label": "صورتان",
+              "value": "split"
+            },
+            {
+              "label": "عريض حملة",
+              "value": "campaign"
+            }
+          ],
+          "value": "single"
+        },
+        {
+          "id": "eyebrow",
+          "label": "العنوان الصغير",
+          "type": "string",
+          "value": "Stellara Boutique"
+        },
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "إكسسوارات نسائية فاخرة بتفاصيل أنيقة"
+        },
+        {
+          "id": "subtitle",
+          "label": "النص",
+          "type": "string",
+          "value": "ساعات ونظارات وإكسسوارات مختارة بعناية مع ضمان سنة على اللون.",
+          "format": "textarea"
+        },
+        {
+          "id": "button_text",
+          "label": "نص الزر",
+          "type": "string",
+          "value": "تسوقي الآن"
+        },
+        {
+          "id": "button_url",
+          "label": "رابط الزر",
+          "type": "string",
+          "value": "/products"
+        },
+        {
+          "id": "desktop_image",
+          "label": "صورة الديسكتوب",
+          "type": "string",
+          "format": "image"
+        },
+        {
+          "id": "mobile_image",
+          "label": "صورة الجوال",
+          "type": "string",
+          "format": "image"
+        },
+        {
+          "id": "secondary_image",
+          "label": "الصورة الثانية",
+          "type": "string",
+          "format": "image"
+        }
+      ]
+    },
+    {
+      "name": "stellara-banner-grid",
+      "title": "ستيلارا - بانرات",
+      "icon": "sicon-image",
+      "path": "home.stellara-banner-grid",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "عروض ومجموعات مختارة"
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "بنران",
+              "value": "two"
+            },
+            {
+              "label": "ثلاثة",
+              "value": "three"
+            },
+            {
+              "label": "مزيج",
+              "value": "mosaic"
+            }
+          ],
+          "value": "two"
+        },
+        {
+          "id": "items",
+          "label": "البانرات",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 4,
+          "fields": [
+            {
+              "id": "title",
+              "type": "string",
+              "label": "العنوان"
+            },
+            {
+              "id": "subtitle",
+              "type": "string",
+              "label": "الوصف"
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "label": "الرابط"
+            },
+            {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stellara-categories",
+      "title": "ستيلارا - تصنيفات",
+      "icon": "sicon-category",
+      "path": "home.stellara-categories",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "تسوقي حسب الفئة"
+        },
+        {
+          "id": "style",
+          "label": "النمط",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "دائري",
+              "value": "circle"
+            },
+            {
+              "label": "مربع",
+              "value": "square"
+            }
+          ],
+          "value": "circle"
+        },
+        {
+          "id": "items",
+          "label": "العناصر",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 8,
+          "fields": [
+            {
+              "id": "title",
+              "type": "string",
+              "label": "العنوان"
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "label": "الرابط"
+            },
+            {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stellara-featured-products",
+      "title": "ستيلارا - منتجات",
+      "icon": "sicon-box",
+      "path": "home.stellara-featured-products",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "مختارات ستيلارا"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف",
+          "type": "string",
+          "value": "أبرز المنتجات المعروضة بشكل واضح ومتوازن.",
+          "format": "textarea"
+        },
+        {
+          "id": "products_source",
+          "label": "المصدر",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "الأحدث",
+              "value": "latest"
+            },
+            {
+              "label": "الأكثر مبيعًا",
+              "value": "featured"
+            }
+          ],
+          "value": "latest"
+        },
+        {
+          "id": "display",
+          "label": "طريقة العرض",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "شبكة",
+              "value": "grid"
+            },
+            {
+              "label": "سلايدر",
+              "value": "slider"
+            }
+          ],
+          "value": "grid"
+        },
+        {
+          "id": "limit",
+          "label": "عدد المنتجات",
+          "type": "number",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "name": "stellara-featured-product",
+      "title": "ستيلارا - منتج مميز",
+      "icon": "sicon-star",
+      "path": "home.stellara-featured-product",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "منتج مميز لهذا الأسبوع"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف",
+          "type": "string",
+          "value": "يمكن استخدامه لإبراز قطعة واحدة أو عرض موسمي.",
+          "format": "textarea"
+        },
+        {
+          "id": "image",
+          "label": "الصورة",
+          "type": "string",
+          "format": "image"
+        },
+        {
+          "id": "button_text",
+          "label": "نص الزر",
+          "type": "string",
+          "value": "عرض المنتج"
+        },
+        {
+          "id": "button_url",
+          "label": "رابط الزر",
+          "type": "string",
+          "value": "/products"
+        }
+      ]
+    },
+    {
+      "name": "stellara-brand-logos",
+      "title": "ستيلارا - شعارات براندات",
+      "icon": "sicon-box",
+      "path": "home.stellara-brand-logos",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "براندات مختارة"
+        },
+        {
+          "id": "display",
+          "label": "العرض",
+          "type": "string",
+          "format": "select",
+          "options": [
+            {
+              "label": "شبكة",
+              "value": "grid"
+            },
+            {
+              "label": "شريط متحرك",
+              "value": "marquee"
+            }
+          ],
+          "value": "marquee"
+        },
+        {
+          "id": "items",
+          "label": "العناصر",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 10,
+          "fields": [
+            {
+              "id": "title",
+              "type": "string",
+              "label": "الاسم"
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "label": "الرابط"
+            },
+            {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "الشعار"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stellara-story",
+      "title": "ستيلارا - قصة البراند",
+      "icon": "sicon-document",
+      "path": "home.stellara-story",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "لماذا ستيلارا؟"
+        },
+        {
+          "id": "content",
+          "label": "المحتوى",
+          "type": "string",
+          "value": "نختار القطع بعناية لتوازن بين الستايل والجودة والاستخدام اليومي والهدايا.",
+          "format": "textarea"
+        },
+        {
+          "id": "image",
+          "label": "الصورة",
+          "type": "string",
+          "format": "image"
+        },
+        {
+          "id": "button_text",
+          "label": "نص الزر",
+          "type": "string",
+          "value": "اعرفي أكثر"
+        },
+        {
+          "id": "button_url",
+          "label": "رابط الزر",
+          "type": "string",
+          "value": "/products"
+        }
+      ]
+    },
+    {
+      "name": "stellara-trust-strip",
+      "title": "ستيلارا - مزايا المتجر",
+      "icon": "sicon-shield-check",
+      "path": "home.stellara-trust-strip",
+      "fields": [
+        {
+          "id": "items",
+          "label": "العناصر",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 4,
+          "fields": [
+            {
+              "id": "title",
+              "type": "string",
+              "label": "العنوان"
+            },
+            {
+              "id": "subtitle",
+              "type": "string",
+              "label": "الوصف"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stellara-countdown-offer",
+      "title": "ستيلارا - عد تنازلي",
+      "icon": "sicon-clock",
+      "path": "home.stellara-countdown-offer",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "عرض خاص لفترة محدودة"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف",
+          "type": "string",
+          "value": "فعّل هذا القسم أثناء الحملات الموسمية.",
+          "format": "textarea"
+        },
+        {
+          "id": "deadline",
+          "label": "تاريخ الانتهاء",
+          "type": "string",
+          "value": "2030-12-31T23:59:59"
+        },
+        {
+          "id": "button_text",
+          "label": "نص الزر",
+          "type": "string",
+          "value": "تسوقي العرض"
+        },
+        {
+          "id": "button_url",
+          "label": "رابط الزر",
+          "type": "string",
+          "value": "/products"
+        }
+      ]
+    },
+    {
+      "name": "stellara-testimonials",
+      "title": "ستيلارا - آراء العملاء",
+      "icon": "sicon-chat-bubble",
+      "path": "home.stellara-testimonials",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "آراء عميلاتنا"
+        },
+        {
+          "id": "items",
+          "label": "العناصر",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 6,
+          "fields": [
+            {
+              "id": "quote",
+              "type": "string",
+              "format": "textarea",
+              "label": "الرأي"
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "label": "الاسم"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stellara-faq",
+      "title": "ستيلارا - أسئلة شائعة",
+      "icon": "sicon-help-circle",
+      "path": "home.stellara-faq",
+      "fields": [
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "الأسئلة الشائعة"
+        },
+        {
+          "id": "items",
+          "label": "العناصر",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 8,
+          "fields": [
+            {
+              "id": "question",
+              "type": "string",
+              "label": "السؤال"
+            },
+            {
+              "id": "answer",
+              "type": "string",
+              "format": "textarea",
+              "label": "الإجابة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stellara-media-banner",
+      "title": "ستيلارا - بانر وسائط",
+      "icon": "sicon-image",
+      "path": "home.stellara-media-banner",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "label": "العنوان الصغير",
+          "type": "string",
+          "value": "عرض"
+        },
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "بانر ترويجي مرن"
+        },
+        {
+          "id": "text",
+          "label": "الوصف",
+          "type": "string",
+          "format": "textarea",
+          "value": "يدعم الصورة أو GIF مع عنوان ووصف وزر."
+        },
+        {
+          "id": "url",
+          "label": "الرابط",
+          "type": "string",
+          "value": "/products"
+        },
+        {
+          "id": "image",
+          "label": "الصورة أو GIF",
+          "type": "string",
+          "format": "image"
+        }
+      ]
+    },
+    {
+      "name": "stellara-stats",
+      "title": "ستيلارا - إحصائيات",
+      "icon": "sicon-chart",
+      "path": "home.stellara-stats",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "label": "العنوان الصغير",
+          "type": "string",
+          "value": "أرقامنا"
+        },
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "إحصائيات المتجر"
+        }
+      ]
+    },
+    {
+      "name": "stellara-blog-preview",
+      "title": "ستيلارا - معاينة المدونة",
+      "icon": "sicon-book",
+      "path": "home.stellara-blog-preview",
+      "fields": [
+        {
+          "id": "eyebrow",
+          "label": "العنوان الصغير",
+          "type": "string",
+          "value": "المجلة"
+        },
+        {
+          "id": "title",
+          "label": "العنوان",
+          "type": "string",
+          "value": "محتوى تثقيفي وتسويقي"
+        }
+      ]
+    }
+  ]
+}

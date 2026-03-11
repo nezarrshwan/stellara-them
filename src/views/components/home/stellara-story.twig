@@ -1,0 +1,12 @@
+<section class="brand-story section-space" data-theme-target="homepage.story">
+  <div class="container brand-story__grid">
+    <div class="brand-story__content">
+      <h2>{{ component.title|default(trans('theme.placeholders.story_title')) }}</h2>
+      <p>{{ component.content|default(trans('theme.placeholders.story_text')) }}</p>
+      {% include 'components/common/button.twig' with {text: component.button_text|default(trans('theme.buttons.read_more')), url: component.button_url|default('/products'), variant:'secondary'} %}
+    </div>
+    <div class="brand-story__media">
+      <img src="{{ component.image ?: theme.settings.get('placeholder')|asset }}" alt="{{ component.title|default('Story') }}" loading="lazy">
+    </div>
+  </div>
+</section>

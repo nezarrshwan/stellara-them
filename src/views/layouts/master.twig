@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{ app.locale|default('ar') }}" dir="{{ app.locale == 'ar' ? 'rtl' : 'ltr' }}">
+<head>
+    {% hook 'head:start' %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ store.name|default(trans('theme.brand')) }}{% endblock %}</title>
+    {% hook 'head' %}
+    <link rel="stylesheet" href="{{ 'styles/app.css' | asset }}">
+    <style>
+      :root {
+        --brand-primary: {{ theme.settings.get('brand_primary') ?: '#8B1E2F' }};
+        --brand-secondary: {{ theme.settings.get('brand_secondary') ?: '#D6B29A' }};
+        --surface: {{ theme.settings.get('surface_color') ?: '#FCFCFC' }};
+        --card: {{ theme.settings.get('card_color') ?: '#FFFFFF' }};
+        --text: {{ theme.settings.get('text_color') ?: '#1D1D1F' }};
+        --muted: {{ theme.settings.get('muted_text_color') ?: '#6B7280' }};
+        --radius: {{ theme.settings.get('border_radius') ?: '16px' }};
+        --container: {{ theme.settings.get('container_width') ?: '1240px' }};
+      }
+    </style>
+    {% block head %}{% endblock %}
+    {% hook 'head:end' %}
+</head>
+<body class="stellara-theme {{ page_class|default('') }}" {% hook 'body:attrs' %}>
+    {% hook 'body:start' %}
+
+    {% if theme.settings.get('enable_announcement_bar') %}
+        {% include 'components/header/announcement-bar.twig' %}
+    {% endif %}
+
+    {% include 'components/header/header.twig' %}
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'components/footer/footer.twig' %}
+
+    {% if theme.settings.get('enable_sticky_mobile_cart') and page_class is defined and 'product' in page_class %}
+    <div class="mobile-sticky-cart" data-theme-target="product-page.sticky-cart">
+      <span class="mobile-sticky-cart__label">{{ trans('theme.buttons.add_to_cart') }}</span>
+      <a href="#product-purchase-box" class="mobile-sticky-cart__action" aria-label="{{ trans('theme.buttons.add_to_cart') }}">👜</a>
+    </div>
+    {% endif %}
+
+    <script defer src="{{ 'js/app.js' | asset }}"></script>
+    {% block scripts %}{% endblock %}
+    {% hook 'body:end' %}
+</body>
+</html>

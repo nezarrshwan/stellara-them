@@ -1,0 +1,24 @@
+<footer class="site-footer" data-theme-target="footer.container">
+  <div class="container site-footer__grid">
+    <div>
+      <h3>{{ store.name|default(trans('theme.brand')) }}</h3>
+      <p>{{ theme.settings.get('footer_store_text') ?: 'إكسسوارات نسائية وساعات ونظارات بتفاصيل أنيقة مناسبة للاستخدام اليومي والهدايا.' }}</p>
+    </div>
+    <div>
+      <h4>التسوق</h4>
+      <ul>
+        <li><a href="/products">المنتجات</a></li>
+        <li><a href="/brands">البراندات</a></li>
+        <li><a href="/cart">السلة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>معلومات</h4>
+      <ul>
+        <li><span>التخصيص عبر لوحة الثيم متاح بالكامل</span></li>
+        <li><span>يدعم التطوير المستقبلي والإضافات</span></li>
+        <li><span>متوافق هيكليًا مع Twilight</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>

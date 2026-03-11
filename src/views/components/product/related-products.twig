@@ -1,0 +1,19 @@
+<section class="related-products section-space" data-theme-target="product-page.related-products">
+  <div class="container section-head">
+    <div>
+      <span class="eyebrow">{{ trans('theme.sections.related_eyebrow') }}</span>
+      <h2>{{ trans('theme.sections.related_title') }}</h2>
+    </div>
+  </div>
+  <div class="container products-grid products-grid--4">
+    {% if related_products is defined and related_products %}
+      {% for product in related_products %}
+        {% include 'components/product/product-card.twig' with { product: product } %}
+      {% endfor %}
+    {% else %}
+      {% for i in 1..4 %}
+        {% include 'components/product/product-card.twig' with { product: null } %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>

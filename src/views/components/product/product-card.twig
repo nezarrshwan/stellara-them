@@ -1,0 +1,22 @@
+{% set item = product|default(null) %}
+{% set title = item and item.name is defined ? item.name : 'منتج ستيلارا' %}
+{% set image = item and item.image is defined and item.image ? item.image : theme.settings.get('placeholder')|asset %}
+{% set current = item and item.price is defined ? item.price : '—' %}
+{% set compare = item and item.regular_price is defined ? item.regular_price : null %}
+{% set state = item and item.is_out_of_stock|default(false) ? 'sold_out' : (item and item.has_options|default(false) ? 'options' : 'add') %}
+<article class="product-card" data-theme-target="product-card.container">
+  <a class="product-card__media" href="{{ item and item.url is defined ? item.url : '/products' }}" data-theme-target="product-card.image">
+    <img src="{{ image }}" alt="{{ title }}" loading="lazy">
+  </a>
+  <div class="product-card__body">
+    <div class="product-card__badges">
+      {% if item and item.is_on_sale|default(false) %}<span class="badge badge--sale">{{ trans('theme.labels.sale') }}</span>{% endif %}
+      {% if item and item.is_featured|default(false) %}<span class="badge">{{ trans('theme.labels.featured') }}</span>{% endif %}
+    </div>
+    <a class="product-card__title" href="{{ item and item.url is defined ? item.url : '/products' }}" data-theme-target="product-card.title">{{ title }}</a>
+    {% include 'components/product/price-block.twig' with { current: current, compare: compare } %}
+    <div class="product-card__actions">
+      {% include 'components/product/add-to-cart-button.twig' with { state: state, size: 'md' } %}
+    </div>
+  </div>
+</article>

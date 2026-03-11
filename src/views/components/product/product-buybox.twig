@@ -1,0 +1,85 @@
+<section id="product-purchase-box" class="buybox" data-theme-target="product-page.buybox">
+  {% if product.promotion_title|default(null) %}
+    <span class="buybox__eyebrow">{{ product.promotion_title }}</span>
+  {% elseif product.brand|default(null) %}
+    <span class="buybox__eyebrow">{{ product.brand }}</span>
+  {% else %}
+    <span class="buybox__eyebrow">{{ trans('theme.brand') }}</span>
+  {% endif %}
+
+  <h1 class="buybox__title">{{ product.name|default('منتج ستيلارا') }}</h1>
+  {% if product.subtitle|default(null) %}<p class="buybox__subtitle">{{ product.subtitle }}</p>{% endif %}
+
+  {% if product.rating is defined and product.rating %}
+    <div class="buybox__rating">
+      <salla-rating-stars value="{{ product.rating.average|default(product.rating|default(0)) }}"></salla-rating-stars>
+    </div>
+  {% endif %}
+
+  {% include 'components/product/price-block.twig' with {
+    current: product.is_on_sale|default(false) ? (product.sale_price|default(product.price|default('—'))) : product.price|default('—'),
+    compare: product.is_on_sale|default(false) ? product.regular_price|default(null) : null
+  } %}
+
+  {% hook 'product:single.form.start' %}
+  <form class="buybox__form" id="product-options" novalidate>
+    <div class="buybox__options" data-theme-target="product-page.options">
+      {% if product.options is defined and product.options %}
+        <salla-product-options options='{{ product.options|json_encode|e('html_attr') }}' product-id="{{ product.id|default(page.id|default(0)) }}"></salla-product-options>
+      {% endif %}
+
+      {% if product.has_size_guide|default(false) %}
+        <div class="buybox__size-guide">
+          <salla-product-size-guide product-id="{{ product.id|default(page.id|default(0)) }}"></salla-product-size-guide>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="buybox__purchase-row">
+      <div class="buybox__qty">
+        <salla-quantity-input value="1"></salla-quantity-input>
+      </div>
+      <div class="buybox__actions">
+        {% include 'components/product/add-to-cart-button.twig' with {
+          state: product.is_available is defined and not product.is_available ? 'sold_out' : (product.options is defined and product.options ? 'options' : 'add'),
+          size: 'lg',
+          class: 'buybox__cta'
+        } %}
+      </div>
+    </div>
+
+    {% if product.notify_availability|default(false) and (product.is_available is defined and not product.is_available) %}
+      <div class="buybox__availability-widget">
+        <salla-product-availability product-id="{{ product.id|default(page.id|default(0)) }}"></salla-product-availability>
+      </div>
+    {% endif %}
+  </form>
+  {% hook 'product:single.form.end' %}
+
+  {% if product.installment is defined or product.can_pay_with_installments|default(false) %}
+    <div class="buybox__installment">
+      <salla-installment product-id="{{ product.id|default(page.id|default(0)) }}"></salla-installment>
+    </div>
+  {% endif %}
+
+  <div class="buybox__trust">
+    <div>{{ trans('theme.trust.warranty') }}</div>
+    <div>{{ trans('theme.trust.rust') }}</div>
+    <div>{{ trans('theme.trust.shipping') }}</div>
+    <div>{{ trans('theme.trust.gift') }}</div>
+  </div>
+
+  <div class="buybox__share">
+    <salla-social-share></salla-social-share>
+  </div>
+
+  {% if product.description|default(null) %}
+    <div class="buybox__short-description rich-content">{{ product.description|raw }}</div>
+  {% endif %}
+
+  {% if product.metadata is defined and product.metadata %}
+    <div class="buybox__metadata">
+      <salla-metadata></salla-metadata>
+    </div>
+  {% endif %}
+</section>

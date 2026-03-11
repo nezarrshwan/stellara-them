@@ -1,0 +1,10 @@
+{
+  "name": "stellara-flex-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stellara Boutique custom Salla Twilight theme",
+  "scripts": {
+    "dev": "echo Use Salla theme preview from CLI",
+    "build": "echo Build handled by Salla/Twilight"
+  }
+}

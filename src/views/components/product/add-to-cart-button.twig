@@ -1,0 +1,4 @@
+{% set state = state|default('add') %}
+{% set label = state == 'options' ? trans('theme.buttons.select_options') : (state == 'sold_out' ? trans('theme.buttons.sold_out') : trans('theme.buttons.add_to_cart')) %}
+{% set href = state == 'options' ? '#product-options' : '#product-purchase-box' %}
+<a href="{{ href }}" class="btn btn--primary btn--{{ size|default('md') }} {{ class|default('') }} {{ state == 'sold_out' ? 'is-disabled' : '' }}" data-theme-target="product-card.add-to-cart" {% if state == 'sold_out' %}aria-disabled="true"{% endif %}>{{ label }}</a>

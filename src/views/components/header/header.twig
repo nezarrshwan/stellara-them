@@ -1,0 +1,24 @@
+<header class="site-header" data-theme-target="header.container">
+  <div class="container site-header__inner">
+    <button class="mobile-nav-toggle" type="button" aria-label="Menu" data-mobile-nav-toggle>☰</button>
+    <a href="/" class="site-header__brand" data-theme-target="header.logo">{{ store.name|default(trans('theme.brand')) }}</a>
+    <nav class="site-header__nav" data-theme-target="header.nav">
+      <a href="/">الرئيسية</a>
+      <a href="/products">المنتجات</a>
+      <a href="/brands">البراندات</a>
+      <a href="/cart">السلة</a>
+    </nav>
+    <div class="site-header__actions" data-theme-target="header.icons">
+      <a href="/brands" aria-label="Brands">⌕</a>
+      <a href="/customer/wishlist" aria-label="Wishlist">♡</a>
+      <a href="/customer/profile" aria-label="Account">◌</a>
+      <a href="/cart" aria-label="Cart">👜</a>
+    </div>
+  </div>
+  <div class="mobile-nav" data-mobile-nav>
+    <a href="/">الرئيسية</a>
+    <a href="/products">المنتجات</a>
+    <a href="/brands">البراندات</a>
+    <a href="/cart">السلة</a>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+<section class="categories section-space" data-theme-target="homepage.categories">
+  <div class="container">
+    <div class="section-head"><h2>{{ component.title|default('تسوقي حسب الفئة') }}</h2></div>
+    <div class="categories__grid categories__grid--{{ component.style|default('circle') }}">
+      {% for item in component.items|default([]) %}
+        <a class="category-card" href="{{ item.url|default('#') }}">
+          <div class="category-card__image"><img src="{{ item.image ?: theme.settings.get('placeholder')|asset }}" alt="{{ item.title }}" loading="lazy"></div>
+          <span class="category-card__title">{{ item.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<section class="featured-product section-space" data-theme-target="homepage.featured-product">
+  <div class="container featured-product__grid">
+    <div class="featured-product__media">
+      <img src="{{ component.image ?: theme.settings.get('placeholder')|asset }}" alt="{{ component.title|default('Featured') }}" loading="lazy">
+    </div>
+    <div class="featured-product__content">
+      <span class="eyebrow">{{ trans('theme.labels.featured') }}</span>
+      <h2>{{ component.title|default('منتج مميز') }}</h2>
+      {% if component.subtitle %}<p>{{ component.subtitle }}</p>{% endif %}
+      {% include 'components/common/button.twig' with {text: component.button_text|default('عرض المنتج'), url: component.button_url|default('/products'), variant:'primary'} %}
+    </div>
+  </div>
+</section>

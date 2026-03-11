@@ -1,0 +1,24 @@
+{% set layout = component.layout|default('single') %}
+<section class="hero hero--{{ layout }} section-space" data-theme-target="homepage.hero">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <span class="hero__eyebrow">{{ component.eyebrow|default('Stellara Boutique') }}</span>
+      <h1>{{ component.title|default(trans('theme.placeholders.hero_title')) }}</h1>
+      <p>{{ component.subtitle|default(trans('theme.placeholders.hero_text')) }}</p>
+      {% include 'components/common/button.twig' with {
+        text: component.button_text|default(trans('theme.buttons.shop_now')),
+        url: component.button_url|default('/products'),
+        variant: 'primary',
+        size: 'lg'
+      } %}
+    </div>
+    <div class="hero__media">
+      <img src="{{ component.desktop_image ?: theme.settings.get('placeholder')|asset }}" alt="{{ component.title|default(trans('theme.placeholders.hero_title')) }}" loading="eager">
+    </div>
+    {% if layout in ['split','campaign'] %}
+      <div class="hero__media hero__media--secondary">
+        <img src="{{ component.secondary_image ?: theme.settings.get('placeholder')|asset }}" alt="{{ component.title|default('Hero') }}" loading="lazy">
+      </div>
+    {% endif %}
+  </div>
+</section>

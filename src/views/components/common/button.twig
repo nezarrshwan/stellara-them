@@ -1,0 +1,4 @@
+{% set tag = url is defined and url ? 'a' : 'button' %}
+<{{ tag }} {% if tag == 'a' %}href="{{ url }}"{% else %}type="button"{% endif %} class="btn btn--{{ variant|default('primary') }} btn--{{ size|default('md') }} {{ class|default('') }}">
+  {{ text|default('Button') }}
+</{{ tag }}>

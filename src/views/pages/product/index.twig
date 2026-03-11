@@ -1,0 +1,32 @@
+{% extends 'layouts/master.twig' %}
+{% set page_class = 'page-products-listing' %}
+{% block content %}
+  <section class="section-space-sm container">{% component breadcrumbs %}</section>
+  <section class="section-space">
+    <div class="container section-head">
+      <div>
+        <span class="eyebrow">{{ page.title|default('المنتجات') }}</span>
+        <h1>{{ page.title|default('المنتجات') }}</h1>
+      </div>
+    </div>
+    <div class="container products-listing-shell">
+      <aside class="products-listing-shell__filters">
+        <salla-filters></salla-filters>
+      </aside>
+      <div class="products-listing-shell__results">
+        <div class="products-grid products-grid--4">
+          {% if products is defined and products %}
+            {% for product in products %}
+              {% include 'components/product/product-card.twig' with { product: product } %}
+            {% endfor %}
+          {% else %}
+            {% for i in 1..8 %}
+              {% include 'components/product/product-card.twig' with { product: null } %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% hook 'products:index.end' %}
+{% endblock %}
